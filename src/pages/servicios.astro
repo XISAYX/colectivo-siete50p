@@ -1,0 +1,16 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Divisions from "@/components/react/Divisions.tsx";
+import Navbar from "@/components/react/Navbar.tsx";
+import Footer from "@/components/react/Footer.tsx"; // O el footer que utilices
+---
+
+<Layout title="Servicios | Colectivo Siete50">
+  <Navbar client:load />
+  
+  <main class="pt-24">
+    <Divisions client:load />
+  </main>
+
+  <Footer />
+</Layout>

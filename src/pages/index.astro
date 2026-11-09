@@ -2,14 +2,13 @@
 import OptimizedVideo from "@/components/astro/OptimizedVideo.astro";
 import About from "@/components/react/About";
 import Cases from "@/components/react/Cases";
-import Divisions from "@/components/react/Divisions";
 import Footer from "@/components/react/Footer";
 import Hero from "@/components/react/Hero";
 import Navbar from "@/components/react/Navbar";
 import { siteConfig } from "@/data/site";
 import Layout from "@/layouts/Layout.astro";
 
-const { name, tagline, description, nav, divisions, cases, email, city, socials } =
+const { name, tagline, description, nav, cases, email, city, socials } =
   siteConfig;
 ---
 
@@ -22,7 +21,6 @@ const { name, tagline, description, nav, divisions, cases, email, city, socials 
       <OptimizedVideo src="/media/showreel.mp4" poster="/media/showreel.jpg" />
     </div>
     <About client:visible />
-    <Divisions client:visible items={divisions} />
     <Cases client:visible items={cases} />
   </main>
   <Footer name={name} email={email} city={city} socials={socials} />

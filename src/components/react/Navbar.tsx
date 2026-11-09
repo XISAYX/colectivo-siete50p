@@ -248,7 +248,7 @@ export default function Navbar() {
               <li>
                 <a
                   className="plain-link"
-                  href="/#servicios"
+                  href="/servicios"
                   onClick={() => setIsMobileOpen(false)}
                 >
                   Servicios
