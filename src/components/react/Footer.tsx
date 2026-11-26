@@ -60,7 +60,7 @@ export default function Footer({
 
   return (
     <footer
-      className="relative w-full bg-black text-white py-12 px-4 sm:px-8 md:px-12 lg:px-16 border-t border-white/10 overflow-hidden z-30"
+      className="relative w-full bg-transparent text-white py-12 px-4 sm:px-8 md:px-12 lg:px-16 border-t border-white/10 overflow-hidden z-30"
       style={{
         fontFamily: "'Montserrat', sans-serif",
         transform: "translate3d(0,0,0)",
@@ -106,7 +106,7 @@ export default function Footer({
               target="_blank"
               rel="noreferrer"
               aria-label={social.label}
-              className="hover:text-[#e8b800] transition-all duration-300 transform hover:scale-105 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#121218]/80 border border-white/10 hover:border-[#e8b800] text-xs sm:text-sm font-medium text-gray-300"
+              className="hover:text-[#e8b800] transition-all duration-300 transform hover:scale-105 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#121218]/80 backdrop-blur-sm border border-white/10 hover:border-[#e8b800] text-xs sm:text-sm font-medium text-gray-300"
             >
               <span className="text-[#e8b800]">
                 {renderSocialIcon(social.label)}

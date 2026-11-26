@@ -20,7 +20,7 @@ const { name, tagline, description, nav, cases, email, city, socials } =
     <div class="sr-only">
       <OptimizedVideo src="/media/showreel.mp4" poster="/media/showreel.jpg" />
     </div>
-    <About client:visible />
+    <About client:load />
     <Cases client:visible items={cases} />
   </main>
   <Footer name={name} email={email} city={city} socials={socials} />

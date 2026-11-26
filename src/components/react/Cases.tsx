@@ -73,8 +73,8 @@ export default function Cases() {
   );
 
   // Control estricto de reproducción y sonido:
-  // - Solo suena y se reproduce el video central (active) si la sección está en vista (inView).
-  // - Si bajas al footer o sales de la sección, se pausan y silencian de inmediato.
+  // Solo suena y se reproduce el video central (active) si la sección está en vista (inView).
+  // Si bajas al footer o sales de la sección, se pausan y silencian de inmediato.
   useEffect(() => {
     const isMobile = window.innerWidth < 768;
 
@@ -109,7 +109,7 @@ export default function Cases() {
     <section
       id="cases"
       ref={containerRef}
-      className="relative z-30 w-full bg-black pb-28 pt-10 px-6 md:px-12 overflow-hidden text-white"
+      className="relative z-30 w-full bg-transparent pb-28 pt-10 px-6 md:px-12 overflow-hidden text-white"
       style={{
         fontFamily: "'Montserrat', sans-serif",
         transform: "translate3d(0,0,0)",

@@ -2,6 +2,7 @@
 import "@/styles/global.css";
 import Seo from "@/components/astro/Seo.astro";
 import WhatsAppButton from "@/components/react/WhatsAppButton.tsx";
+import TubesCursor from "@/components/tubes-cursor.tsx";
 
 interface Props {
   title?: string;
@@ -18,20 +19,28 @@ const {
 <html lang="es" class="dark">
   <head>
     <Seo title={title} description={description} />
-    
+
     <!-- Google Fonts: Montserrat -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="min-h-screen bg-background font-sans text-foreground antialiased relative">
+  <body
+    class="min-h-screen font-sans text-foreground antialiased relative overflow-x-clip"
+    style="background-color: #030303;"
+  >
     <a
       href="#contenido"
       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
     >
       Saltar al contenido
     </a>
-    
+
+    <TubesCursor client:load />
+
     <slot />
 
     {/* Botón flotante de WhatsApp activo en todo el sitio */}
@@ -41,7 +50,9 @@ const {
 
 <style is:global>
   /* Fuerza a que cualquier borde superior o línea divisoria invisible desaparezca */
-  *, ::before, ::after {
+  *,
+  ::before,
+  ::after {
     border-top-color: transparent !important;
   }
 </style>

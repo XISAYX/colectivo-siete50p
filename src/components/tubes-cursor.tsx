@@ -66,20 +66,27 @@ export default function TubesCursor() {
 
   return (
     <div
-      className="fixed inset-0 w-screen h-screen bg-black font-['Montserrat',_sans-serif] overflow-hidden pointer-events-none z-0"
+      className="fixed inset-0 w-screen h-screen overflow-hidden pointer-events-none"
       style={{
         position: "fixed",
         top: 0,
         left: 0,
         width: "100vw",
         height: "100vh",
-        zIndex: 0,
+        zIndex: 30,
+        backgroundColor: "transparent",
+        mixBlendMode: "lighten",
+        pointerEvents: "none",
       }}
     >
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full block pointer-events-auto cursor-pointer"
-        style={{ width: "100%", height: "100%" }}
+        className="absolute inset-0 w-full h-full block"
+        style={{
+          width: "100%",
+          height: "100%",
+          pointerEvents: "none",
+        }}
       />
     </div>
   );
