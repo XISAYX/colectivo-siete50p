@@ -32,6 +32,8 @@ const RESPONSIVE: Record<ScreenSize, ResponsiveConfig> = {
 };
 
 interface HeroProps {
+  tagline?: string;
+  description?: string;
   videoUrl?: string;
   autoPlay?: boolean;
   loop?: boolean;
@@ -75,6 +77,7 @@ export default function Hero({
   }, []);
 
   const current = RESPONSIVE[screen];
+  const isMobile = screen === "mobile";
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -84,7 +87,7 @@ export default function Hero({
   const width = useTransform(
     scrollYProgress,
     [0, 1],
-    [current.startWidth, "100vw"],
+    [current.startWidth, "100%"],
   );
   const height = useTransform(
     scrollYProgress,
@@ -149,6 +152,7 @@ export default function Hero({
         width: "100%",
         pointerEvents: "auto",
         zIndex: 10,
+        backgroundColor: "transparent",
       }}
     >
       <div
@@ -156,9 +160,9 @@ export default function Hero({
           position: "sticky",
           top: 0,
           height: "100vh",
-          width: "100vw",
+          width: "100%",
           overflow: "hidden",
-          backgroundColor: "#000000",
+          backgroundColor: "transparent",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -194,12 +198,16 @@ export default function Hero({
             }}
             className="relative flex flex-col items-center justify-center w-full px-4"
           >
-            <div className="relative flex flex-col w-[50rem] max-w-[95vw]">
+            <div
+              className={`relative flex flex-col max-w-[95vw] ${
+                isMobile ? "w-full items-center" : "w-[50rem]"
+              }`}
+            >
               {/* ========================================== */}
               {/* 1. ideas */}
               {/* ========================================== */}
               <div
-                className="w-full text-left z-10"
+                className={`w-full z-10 ${isMobile ? "text-center" : "text-left"}`}
                 style={{ marginTop: "0rem" }}
               >
                 <motion.span
@@ -213,10 +221,12 @@ export default function Hero({
                   }}
                   className="font-black text-white uppercase sm:lowercase inline-block"
                   style={{
-                    fontSize: "clamp(5.5rem, 11.6vw, 11.5rem)",
+                    fontSize: isMobile
+                      ? "clamp(3.1rem, 18vw, 4.6rem)"
+                      : "clamp(5.5rem, 11.6vw, 11.5rem)",
                     lineHeight: 0.75,
                     letterSpacing: "-0.05em",
-                    marginLeft: "17rem",
+                    marginLeft: isMobile ? 0 : "17rem",
                   }}
                 >
                   ideas
@@ -227,8 +237,8 @@ export default function Hero({
               {/* 2. que mueven */}
               {/* ========================================== */}
               <div
-                className="w-full text-left z-30"
-                style={{ marginTop: "-1.5rem" }}
+                className={`w-full z-30 ${isMobile ? "text-center" : "text-left"}`}
+                style={{ marginTop: isMobile ? "-0.35rem" : "-1.5rem" }}
               >
                 <motion.span
                   variants={{
@@ -241,10 +251,12 @@ export default function Hero({
                   }}
                   className="font-black text-[#e8b800] inline-block"
                   style={{
-                    fontSize: "clamp(4.5rem, 3.8vw, 4rem)",
+                    fontSize: isMobile
+                      ? "clamp(1.15rem, 4.2vw, 1.6rem)"
+                      : "clamp(4.5rem, 3.8vw, 4rem)",
                     lineHeight: 1,
                     letterSpacing: "-0.025em",
-                    marginLeft: "17rem",
+                    marginLeft: isMobile ? 0 : "17rem",
                   }}
                 >
                   que mueven
@@ -255,8 +267,8 @@ export default function Hero({
               {/* 3. marcas */}
               {/* ========================================== */}
               <div
-                className="w-full text-left z-20"
-                style={{ marginTop: "-1.8rem" }}
+                className={`w-full z-20 ${isMobile ? "text-center" : "text-left"}`}
+                style={{ marginTop: isMobile ? "-0.45rem" : "-1.8rem" }}
               >
                 <motion.span
                   variants={{
@@ -269,10 +281,12 @@ export default function Hero({
                   }}
                   className="font-black text-white inline-block"
                   style={{
-                    fontSize: "clamp(4.5rem, 10.5vw, 11.5rem)",
+                    fontSize: isMobile
+                      ? "clamp(3.1rem, 18vw, 4.6rem)"
+                      : "clamp(4.5rem, 10.5vw, 11.5rem)",
                     lineHeight: 0.75,
                     letterSpacing: "-0.05em",
-                    marginLeft: "10rem",
+                    marginLeft: isMobile ? 0 : "10rem",
                   }}
                 >
                   marcas
@@ -283,8 +297,8 @@ export default function Hero({
               {/* 4. estrategias */}
               {/* ========================================== */}
               <div
-                className="w-full text-left z-10"
-                style={{ marginTop: "-1rem" }}
+                className={`w-full z-10 ${isMobile ? "text-center" : "text-left"}`}
+                style={{ marginTop: isMobile ? "-0.2rem" : "-1rem" }}
               >
                 <motion.span
                   variants={{
@@ -295,12 +309,16 @@ export default function Hero({
                       transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
                     },
                   }}
-                  className="font-light text-white inline-block whitespace-nowrap relative"
+                  className={`font-light text-white inline-block relative ${
+                    isMobile ? "" : "whitespace-nowrap"
+                  }`}
                   style={{
-                    fontSize: "clamp(3.8rem, 7.5vw, 10rem)",
+                    fontSize: isMobile
+                      ? "clamp(2.15rem, 11vw, 3.4rem)"
+                      : "clamp(3.8rem, 7.5vw, 10rem)",
                     lineHeight: 0.75,
                     letterSpacing: "-0.025em",
-                    marginLeft: "10rem",
+                    marginLeft: isMobile ? 0 : "10rem",
                   }}
                 >
                   estrategias
@@ -311,8 +329,8 @@ export default function Hero({
               {/* 5. que generan */}
               {/* ========================================== */}
               <div
-                className="w-full text-left z-30"
-                style={{ marginTop: "-0.7rem" }}
+                className={`w-full z-30 ${isMobile ? "text-center" : "text-left"}`}
+                style={{ marginTop: isMobile ? "-0.15rem" : "-0.7rem" }}
               >
                 <motion.span
                   variants={{
@@ -325,10 +343,12 @@ export default function Hero({
                   }}
                   className="font-black text-[#e8b800] inline-block"
                   style={{
-                    fontSize: "clamp(1.5rem, 3.8vw, 4rem)",
+                    fontSize: isMobile
+                      ? "clamp(1.05rem, 4vw, 1.45rem)"
+                      : "clamp(1.5rem, 3.8vw, 4rem)",
                     lineHeight: 1,
                     letterSpacing: "-0.025em",
-                    marginLeft: "10rem",
+                    marginLeft: isMobile ? 0 : "10rem",
                   }}
                 >
                   que generan
@@ -339,8 +359,8 @@ export default function Hero({
               {/* 6. impacto */}
               {/* ========================================== */}
               <div
-                className="w-full text-left z-10"
-                style={{ marginTop: "-1.4rem" }}
+                className={`w-full z-10 ${isMobile ? "text-center" : "text-left"}`}
+                style={{ marginTop: isMobile ? "-0.35rem" : "-1.4rem" }}
               >
                 <motion.span
                   variants={{
@@ -353,10 +373,12 @@ export default function Hero({
                   }}
                   className="font-black text-white inline-block"
                   style={{
-                    fontSize: "clamp(4.5rem, 11.5vw, 11.5rem)",
+                    fontSize: isMobile
+                      ? "clamp(3.1rem, 18vw, 4.6rem)"
+                      : "clamp(4.5rem, 11.5vw, 11.5rem)",
                     lineHeight: 0.75,
                     letterSpacing: "-0.05em",
-                    marginLeft: "6rem",
+                    marginLeft: isMobile ? 0 : "6rem",
                   }}
                 >
                   impacto

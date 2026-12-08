@@ -29,8 +29,7 @@ const {
     />
   </head>
   <body
-    class="min-h-screen font-sans text-foreground antialiased relative overflow-x-clip"
-    style="background-color: #030303;"
+    class="relative min-h-screen overflow-x-clip bg-[#030303] font-sans text-foreground antialiased"
   >
     <a
       href="#contenido"
@@ -41,18 +40,11 @@ const {
 
     <TubesCursor client:load />
 
-    <slot />
+    <div class="relative z-10 min-h-screen">
+      <slot />
+    </div>
 
     {/* Botón flotante de WhatsApp activo en todo el sitio */}
     <WhatsAppButton client:idle />
   </body>
 </html>
-
-<style is:global>
-  /* Fuerza a que cualquier borde superior o línea divisoria invisible desaparezca */
-  *,
-  ::before,
-  ::after {
-    border-top-color: transparent !important;
-  }
-</style>

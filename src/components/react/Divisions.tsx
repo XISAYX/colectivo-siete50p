@@ -83,11 +83,11 @@ export default function Divisions() {
   return (
     <section
       id="divisions"
-      className="relative w-full bg-black py-24 px-6 md:px-12 text-white overflow-hidden"
+      className="relative z-10 w-full overflow-x-clip bg-transparent px-6 py-24 text-white md:px-12"
       style={{
+        fontFamily: "'Montserrat', sans-serif",
         transform: "translate3d(0,0,0)",
         backfaceVisibility: "hidden",
-        contain: "layout style paint",
       }}
     >
       {/* LÍNEAS DE LUZ LÁSER DE FONDO */}
@@ -202,7 +202,7 @@ export default function Divisions() {
               viewport={{ once: false, amount: 0.2 }}
               transition={{ duration: 0.7, delay: index * 0.2 }}
               whileHover={{ y: -6 }}
-              className="group relative rounded-2xl bg-black/40 backdrop-blur-md border border-white/10 hover:border-[#e8b800]/60 overflow-hidden shadow-2xl hover:shadow-[0_0_35px_rgba(232,184,0,0.25)] flex flex-col cursor-pointer transition-all duration-500"
+              className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 bg-black/50 shadow-2xl backdrop-blur-md transition-all duration-500 hover:border-[#e8b800]/60 hover:shadow-[0_0_35px_rgba(232,184,0,0.25)]"
             >
               {/* CABECERA CON IMAGEN Y DEGRADADOS */}
               <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-neutral-900">

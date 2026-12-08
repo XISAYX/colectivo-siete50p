@@ -14,7 +14,7 @@ const { name, tagline, description, nav, cases, email, city, socials } =
 
 <Layout title={`${name} — ${tagline}`} description={description}>
   <Navbar client:load brand={name} links={nav} />
-  <main id="contenido">
+  <main id="contenido" class="relative z-10 w-full overflow-x-clip">
     <Hero client:load tagline={tagline} description={description} />
     {/* Reserva multimedia: coloca el reel en /public/media/showreel.mp4 */}
     <div class="sr-only">

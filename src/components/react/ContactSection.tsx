@@ -3,8 +3,19 @@
 import React, { useState } from "react";
 // @ts-ignore
 import CrystalizedBall from "../CrystalizedBall.jsx";
-// @ts-ignore
 import LogoLoop from "../LogoLoop.jsx";
+
+const BrandLoop = LogoLoop as React.ComponentType<{
+  logos: unknown[];
+  speed?: number;
+  direction?: string;
+  logoHeight?: number;
+  gap?: number;
+  hoverSpeed?: number;
+  scaleOnHover?: boolean;
+  fadeOut?: boolean;
+  fadeOutColor?: string;
+}>;
 
 const brandLogos = [
   {
@@ -193,14 +204,14 @@ export default function ContactSection(): React.JSX.Element {
   return (
     <section
       id="contact"
-      className="relative w-full min-h-screen bg-black text-white overflow-hidden py-10 px-4 sm:px-8 md:px-12 lg:px-16 flex items-center justify-center z-30"
+      className="relative z-10 flex min-h-screen w-full items-center justify-center overflow-x-clip bg-transparent px-4 py-10 text-white sm:px-8 md:px-12 lg:px-16"
       style={{
+        fontFamily: "'Montserrat', sans-serif",
         transform: "translate3d(0,0,0)",
         backfaceVisibility: "hidden",
-        contain: "layout style paint",
       }}
     >
-      <div className="absolute inset-0 w-full h-full pointer-events-auto opacity-60 md:opacity-70 z-0">
+      <div className="pointer-events-auto absolute inset-0 z-0 h-full w-full opacity-60 md:opacity-70">
         {/* @ts-ignore */}
         <CrystalizedBall
           preset="plasma"
@@ -214,10 +225,10 @@ export default function ContactSection(): React.JSX.Element {
         />
       </div>
 
-      <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 lg:via-black/70 to-transparent pointer-events-none z-10" />
+      <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-black/55 via-black/35 to-transparent" />
 
       <div className="relative z-20 max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-        <div className="flex flex-col items-start w-full max-w-lg mx-auto lg:mx-0">
+        <div className="mx-auto flex w-full max-w-lg flex-col items-start rounded-3xl border border-white/10 bg-black/50 p-5 backdrop-blur-md sm:p-7 lg:mx-0">
           <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-[#e8b800] font-bold mb-1">
             CONTACTANOS
           </span>
@@ -372,8 +383,7 @@ export default function ContactSection(): React.JSX.Element {
           </p>
 
           <div className="w-full h-[120px] sm:h-[140px] relative overflow-hidden flex items-center mt-1">
-            {/* @ts-ignore */}
-            <LogoLoop
+            <BrandLoop
               logos={brandLogos.map((logo: any) => ({
                 ...logo,
                 node: (

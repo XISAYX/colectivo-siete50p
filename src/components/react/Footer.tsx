@@ -1,7 +1,9 @@
 interface FooterProps {
-  name: string;
-  city: string;
+  name?: string;
+  city?: string;
   phone?: string;
+  email?: string;
+  socials?: { label: string; href: string }[];
 }
 
 export default function Footer({
@@ -60,7 +62,7 @@ export default function Footer({
 
   return (
     <footer
-      className="relative w-full bg-transparent text-white py-12 px-4 sm:px-8 md:px-12 lg:px-16 border-t border-white/10 overflow-hidden z-30"
+      className="relative z-10 w-full overflow-x-clip border-t border-white/10 bg-transparent px-4 py-12 text-white sm:px-8 md:px-12 lg:px-16"
       style={{
         fontFamily: "'Montserrat', sans-serif",
         transform: "translate3d(0,0,0)",

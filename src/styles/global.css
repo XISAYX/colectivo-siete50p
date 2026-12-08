@@ -136,12 +136,11 @@
   ::before,
   ::after {
     box-sizing: border-box;
-    border-color: #000000 !important;
   }
 
   /* Ocultar barra de desplazamiento lateral manteniendo el scroll funcional */
   html {
-    background-color: #000000 !important;
+    background-color: #030303;
     color: var(--ink);
     scrollbar-width: none; /* Firefox */
     -ms-overflow-style: none; /* IE y Edge */
@@ -155,7 +154,7 @@
   }
 
   body {
-    background-color: #000000 !important;
+    background-color: #030303;
     color: var(--ink);
     font-family: var(--sans);
     font-weight: 300;
@@ -182,16 +181,12 @@
   }
 }
 
-/* Eliminar márgenes y bordes que generan franjas visuales entre contenedores */
+/* El fondo 3D vive detrás del contenido: las secciones no pintan un negro opaco. */
 header,
 footer,
 main,
 section {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  border: none !important;
-  box-shadow: none !important;
-  background-color: #000000 !important;
+  background-color: transparent;
 }
 
 /* Animación de elevación para elementos */

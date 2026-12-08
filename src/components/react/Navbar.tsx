@@ -1,6 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 
-export default function Navbar() {
+interface NavbarProps {
+  brand?: string;
+  links?: { label: string; href: string }[];
+}
+
+export default function Navbar(_props: NavbarProps = {}) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isHeroActive, setIsHeroActive] = useState(true);
 
@@ -62,7 +67,7 @@ export default function Navbar() {
           left: 0;
           right: 0;
           z-index: 50;
-          font-family: "Geist", "Inter", system-ui, sans-serif;
+          font-family: "Montserrat", "Inter", system-ui, sans-serif;
           color: var(--text);
           transform: translate3d(0,0,0);
           backface-visibility: hidden;

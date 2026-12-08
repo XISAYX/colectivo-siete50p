@@ -1,20 +1,32 @@
 import React, { useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 
-function wrapIndex(i, count) {
+function wrapIndex(i: number, count: number) {
   if (count <= 0) return 0;
   return ((i % count) + count) % count;
 }
 
-export default function Cases() {
-  const [active, setActive] = useState(0);
+interface CasesProps {
+  items?: unknown[];
+}
 
-  const containerRef = React.useRef(null);
+export default function Cases(_props: CasesProps = {}) {
+  const [active, setActive] = useState(0);
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const update = () => setCompact(window.innerWidth < 768);
+    update();
+    window.addEventListener("resize", update, { passive: true });
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  const containerRef = React.useRef<HTMLElement | null>(null);
   // Detecta con precisión cuándo la sección de casos está visible en la pantalla
   const inView = useInView(containerRef, { amount: 0.2 });
 
   // Referencias para controlar cada etiqueta <video> de forma individual
-  const videoRefs = React.useRef([]);
+  const videoRefs = React.useRef<(HTMLVideoElement | null)[]>([]);
 
   const carouselItems = [
     { title: "CASO 01", fallbackVideo: "/c1.webm" },
@@ -65,7 +77,7 @@ export default function Cases() {
   const count = carouselItems.length;
 
   const goTo = React.useCallback(
-    (nextRaw) => {
+    (nextRaw: number) => {
       const next = wrapIndex(nextRaw, count);
       React.startTransition(() => setActive(next));
     },
@@ -109,12 +121,11 @@ export default function Cases() {
     <section
       id="cases"
       ref={containerRef}
-      className="relative z-30 w-full bg-transparent pb-28 pt-10 px-6 md:px-12 overflow-hidden text-white"
+      className="relative z-10 w-full overflow-x-clip bg-transparent px-6 pb-28 pt-10 text-white md:px-12"
       style={{
         fontFamily: "'Montserrat', sans-serif",
         transform: "translate3d(0,0,0)",
         backfaceVisibility: "hidden",
-        contain: "layout style paint",
       }}
     >
       <div className="relative z-30 max-w-4xl mx-auto flex flex-col items-center text-center">
@@ -134,7 +145,7 @@ export default function Cases() {
         </p>
 
         {/* CARRUSEL 3D */}
-        <div className="relative w-full max-w-[850px] h-[480px] flex items-center justify-center">
+        <div className="relative flex h-[420px] w-full max-w-[850px] items-center justify-center sm:h-[480px]">
           <div className="relative w-full h-full flex items-center justify-center perspective-[1400px]">
             {carouselItems.map((item, i) => {
               const diff = (i - active + count) % count;
@@ -154,23 +165,23 @@ export default function Cases() {
                 filter = "blur(0px)";
                 rotateY = 0;
               } else if (diff === 1 || diff === -3) {
-                xOffset = 240;
-                scale = 0.82;
+                xOffset = compact ? 108 : 240;
+                scale = compact ? 0.72 : 0.82;
                 opacity = 0.5;
                 zIndex = 20;
                 filter = "blur(4px)";
                 rotateY = -12;
               } else if (diff === count - 1 || diff === -1) {
-                xOffset = -240;
-                scale = 0.82;
+                xOffset = compact ? -108 : -240;
+                scale = compact ? 0.72 : 0.82;
                 opacity = 0.5;
                 zIndex = 20;
                 filter = "blur(4px)";
                 rotateY = 12;
               } else {
-                xOffset = diff > 1 ? 400 : -400;
+                xOffset = compact ? 0 : diff > 1 ? 400 : -400;
                 scale = 0.65;
-                opacity = 0.2;
+                opacity = compact ? 0 : 0.2;
                 zIndex = 5;
                 filter = "blur(8px)";
                 rotateY = diff > 1 ? -18 : 18;
@@ -182,7 +193,7 @@ export default function Cases() {
                 <motion.div
                   key={i}
                   onClick={() => goTo(i)}
-                  className="absolute w-[260px] h-[400px] rounded-[22px] overflow-hidden bg-black shadow-[0_20px_50px_rgba(0,0,0,0.6)] cursor-pointer border border-white/10 flex flex-col items-center justify-center"
+                  className="absolute flex h-[340px] w-[220px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[22px] border border-white/10 bg-black/80 shadow-[0_20px_50px_rgba(0,0,0,0.6)] sm:h-[400px] sm:w-[260px]"
                   animate={{
                     x: xOffset,
                     scale,
