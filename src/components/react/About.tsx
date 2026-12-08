@@ -3,10 +3,10 @@ import React, { useEffect, useRef, useState } from "react";
 const HERO_SLIDES: string[] = [
   "Construimos marcas privadas y gobiernos que trascienden.",
   "Más que una agencia.",
-  "En Colectivo Siete50 somos apasionados por revolucionar la forma en que las marcas y las personas se comunican.",
-  "Combinamos la potencia de la narrativa audiovisual con la precisión de la estrategia digital.",
-  "No solo creamos contenido visual de alta calidad; transformamos ideas, marcas y proyectos.  ",
-  "Somos tu aliado estratégico que le da voz, forma y movimiento a tu visión. ",
+  "En Colectivo Siete50 somos apasionados por revolucionar",
+  "La forma en que las marcas y las personas se comunican.",
+  "En historias con propósito que conectan, inspiran y generan resultados reales.",
+  "Somos tu aliado estratégico que le da voz, forma y movimiento a tu visión.",
 ];
 
 interface PhraseTiming {
@@ -184,7 +184,7 @@ const TrueFocusWordmark: React.FC<TrueFocusWordmarkProps> = ({
         <span className="inline-block">te</span>
       </span>
 
-      {/* Segment 1: "-50" (#ffffff) */}
+      {/* Segment 1: "50" (#ffffff) */}
       <span
         ref={word1Ref}
         onMouseEnter={() => handleSelectWord(1)}
@@ -197,7 +197,7 @@ const TrueFocusWordmark: React.FC<TrueFocusWordmarkProps> = ({
           willChange: "filter, opacity",
         }}
       >
-        -50
+        50
       </span>
 
       {/* Unified GPU-Composited 4-Corner Bracket Frame */}
@@ -683,7 +683,8 @@ export default function App(): React.ReactElement {
             {HERO_SLIDES.map((_, idx) => (
               <button
                 key={`dot-${idx}`}
-                ref={(el) => {
+                re
+                f={(el) => {
                   dotButtonRefs.current[idx] = el;
                 }}
                 type="button"
@@ -742,8 +743,13 @@ export default function App(): React.ReactElement {
                 transform: "translate3d(0, 16px, 0)",
               }}
             >
-              <span className="text-[#a3a3a3]">/ˈsje.te sinˈkwen.ta/</span>
-              <span className="italic text-[#737373]">sustantivo</span>
+              <span className="text-[#a3a3a3]">
+                /No solo creamos contenido visual de alta calidad;/
+              </span>
+              <span className="italic text-[#737373]">
+                {" "}
+                transformamos ideas, marcas y proyectos
+              </span>
             </div>
 
             {/* Golden #ecab0f Definition Statement */}
@@ -756,7 +762,8 @@ export default function App(): React.ReactElement {
                 transform: "translate3d(0, 20px, 0)",
               }}
             >
-              superar cualquier desafío con precisión.
+              Combinamos la potencia de la narrativa audiovisual con la
+              precisión de la estrategia digital. .
             </h2>
           </div>
         </div>
