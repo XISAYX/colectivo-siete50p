@@ -87,26 +87,26 @@ export default function Hero({
   const width = useTransform(
     scrollYProgress,
     [0, 1],
-    [current.startWidth, "100%"],
+    ["100%", current.startWidth],
   );
   const height = useTransform(
     scrollYProgress,
     [0, 1],
-    [current.startHeight, "100vh"],
+    ["100vh", current.startHeight],
   );
 
   const topPos = useTransform(
     scrollYProgress,
     [0, 1],
-    [current.startTop, "50%"],
+    ["50%", current.startTop],
   );
   const leftPos = useTransform(
     scrollYProgress,
     [0, 1],
-    [current.startLeft, "50%"],
+    ["50%", current.startLeft],
   );
 
-  const rawRadius = useTransform(scrollYProgress, [0, 1], [24, 0]);
+  const rawRadius = useTransform(scrollYProgress, [0, 1], [0, 24]);
   const borderRadius = useSpring(rawRadius, {
     stiffness: animationStiffness,
     damping: animationDamping,
