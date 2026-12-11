@@ -263,7 +263,7 @@ export default function Navbar(_props: NavbarProps = {}) {
               <li>
                 <a
                   className="plain-link"
-                  href="/#nosotros"
+                  href="/nosotros"
                   onClick={() => setIsMobileOpen(false)}
                 >
                   Nosotros

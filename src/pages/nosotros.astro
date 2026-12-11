@@ -1,0 +1,14 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/react/Navbar";
+import NosotrosSection from "../components/react/NosotrosSection";
+import Footer from "../components/react/Footer";
+---
+
+<Layout title="Nosotros | Colectivo Siete50">
+  <Navbar client:load />
+  <main class="relative z-10">
+    <NosotrosSection client:load />
+  </main>
+  <Footer client:visible />
+</Layout>
