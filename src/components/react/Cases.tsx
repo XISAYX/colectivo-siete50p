@@ -1,5 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { motion, useInView } from "framer-motion";
+import {
+  motion,
+  useInView,
+  useScroll,
+  useVelocity,
+  useSpring,
+  useAnimationFrame,
+} from "framer-motion";
 
 function wrapIndex(i: number, count: number) {
   if (count <= 0) return 0;
@@ -22,11 +29,44 @@ export default function Cases(_props: CasesProps = {}) {
   }, []);
 
   const containerRef = React.useRef<HTMLElement | null>(null);
-  // Detecta con precisión cuándo la sección de casos está visible en la pantalla
   const inView = useInView(containerRef, { amount: 0.2 });
-
-  // Referencias para controlar cada etiqueta <video> de forma individual
   const videoRefs = React.useRef<(HTMLVideoElement | null)[]>([]);
+
+  const row1Ref = React.useRef<HTMLDivElement | null>(null);
+  const row2Ref = React.useRef<HTMLDivElement | null>(null);
+  const offset1Ref = React.useRef(0);
+  const offset2Ref = React.useRef(0);
+
+  const { scrollY } = useScroll();
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothVelocity = useSpring(scrollVelocity, {
+    damping: 40,
+    stiffness: 250,
+  });
+
+  useAnimationFrame((_t, delta) => {
+    const dtSeconds = delta / 1000;
+    const baseSpeed = 42;
+    const scrollBoost = Math.min(Math.abs(smoothVelocity.get()) * 0.45, 720);
+    const speed = baseSpeed + scrollBoost;
+
+    if (row1Ref.current) {
+      const half1 = row1Ref.current.scrollWidth / 2;
+      if (half1 > 0) {
+        offset1Ref.current = (offset1Ref.current + speed * dtSeconds) % half1;
+        row1Ref.current.style.transform = `translate3d(-${offset1Ref.current}px, 0, 0)`;
+      }
+    }
+
+    if (row2Ref.current) {
+      const half2 = row2Ref.current.scrollWidth / 2;
+      if (half2 > 0) {
+        offset2Ref.current =
+          (offset2Ref.current + speed * 0.9 * dtSeconds) % half2;
+        row2Ref.current.style.transform = `translate3d(-${half2 - offset2Ref.current}px, 0, 0)`;
+      }
+    }
+  });
 
   const carouselItems = [
     { title: "CASO 01", fallbackVideo: "/c1.webm" },
@@ -36,42 +76,20 @@ export default function Cases(_props: CasesProps = {}) {
   ];
 
   const partners = [
-    {
-      name: "Ayuntamiento Actopan",
-      logo: "/actopan.webp",
-      years: "10 Años",
-      scale: "scale-150",
-    },
-    {
-      name: "Cinemanías",
-      logo: "/cinemanias.webp",
-      years: "8 Años",
-      scale: "scale-150",
-    },
-    {
-      name: "Casa Fotia",
-      logo: "/fotiaL.webp",
-      years: "6 Años",
-      scale: "scale-[1.8]",
-    },
-    {
-      name: "Itacate",
-      logo: "/itacateL.webp",
-      years: "6 Años",
-      scale: "scale-[1.8]",
-    },
-    {
-      name: "La Perla",
-      logo: "/PerlaL.webp",
-      years: "8 Años",
-      scale: "scale-150",
-    },
-    {
-      name: "Vicke",
-      logo: "/vicke.webp",
-      years: "10 Años",
-      scale: "scale-100",
-    },
+    { name: "Ayuntamiento Actopan", logo: "/actopan.webp", scale: "scale-125" },
+    { name: "Cinemanías", logo: "/cinemanias.webp", scale: "scale-125" },
+    { name: "Casa Fotia", logo: "/fotiaL.webp", scale: "scale-150" },
+    { name: "Itacate", logo: "/itacateL.webp", scale: "scale-150" },
+    { name: "La Perla", logo: "/PerlaL.webp", scale: "scale-125" },
+    { name: "Vicke", logo: "/vicke.webp", scale: "scale-95" },
+  ];
+
+  const row1Partners = [...partners, ...partners, ...partners, ...partners];
+  const row2Partners = [
+    ...[...partners].reverse(),
+    ...[...partners].reverse(),
+    ...[...partners].reverse(),
+    ...[...partners].reverse(),
   ];
 
   const count = carouselItems.length;
@@ -84,9 +102,6 @@ export default function Cases(_props: CasesProps = {}) {
     [count],
   );
 
-  // Control estricto de reproducción y sonido:
-  // Solo suena y se reproduce el video central (active) si la sección está en vista (inView).
-  // Si bajas al footer o sales de la sección, se pausan y silencian de inmediato.
   useEffect(() => {
     const isMobile = window.innerWidth < 768;
 
@@ -104,7 +119,6 @@ export default function Cases(_props: CasesProps = {}) {
       if (isActive) {
         v.playsInline = true;
         v.loop = true;
-        // Sonido activado en PC si está a la vista; en móvil silenciado por políticas del navegador
         v.muted = isMobile;
         v.play().catch(() => {
           v.muted = true;
@@ -121,7 +135,7 @@ export default function Cases(_props: CasesProps = {}) {
     <section
       id="cases"
       ref={containerRef}
-      className="relative z-10 w-full overflow-x-clip bg-transparent px-6 pb-28 pt-10 text-white md:px-12"
+      className="relative z-10 w-full overflow-x-clip bg-transparent px-6 pb-20 pt-10 text-white md:px-12"
       style={{
         fontFamily: "'Montserrat', sans-serif",
         transform: "translate3d(0,0,0)",
@@ -129,12 +143,10 @@ export default function Cases(_props: CasesProps = {}) {
       }}
     >
       <div className="relative z-30 max-w-4xl mx-auto flex flex-col items-center text-center">
-        {/* HECHOS A TU MEDIDA */}
         <span className="text-xs uppercase tracking-[0.3em] text-[#e8b800] mb-4 font-bold">
           — Hechos A Tu Medida —
         </span>
 
-        {/* PARA TI */}
         <div className="text-4xl md:text-6xl font-black tracking-tight mb-4 text-white">
           Para Ti
         </div>
@@ -246,44 +258,73 @@ export default function Cases(_props: CasesProps = {}) {
             />
           ))}
         </div>
+      </div>
 
-        {/* SECCIÓN DE TRAYECTORIA / MARCAS */}
-        <div className="w-full pt-16 border-t border-white/10 flex flex-col items-center">
-          {/* TRAYECTORIA */}
-          <span className="text-xs uppercase tracking-[0.3em] text-[#e8b800] mb-4 font-semibold">
-            — Trayectoria —
-          </span>
+      {/* SECCIÓN GRACIAS A SU CONFIANZA + MARQUESINA DOBLE */}
+      <div className="relative z-30 w-full pt-16 border-t border-white/10 flex flex-col">
+        <div className="w-full max-w-6xl mx-auto text-left mb-14">
+          <h2 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white leading-[0.98] select-none">
+            Gracias Por Su
+            <br />
+            confianza.
+          </h2>
+        </div>
 
-          {/* MARCAS QUE HAN CRECIDO CON SIETE50 (TODO BLANCO) */}
-          <div className="text-3xl md:text-5xl font-black tracking-tight mb-4 select-none py-2 text-white">
-            Marcas Que Han Crecido Con Siete50
-          </div>
-
-          <p className="max-w-2xl text-gray-400 text-sm md:text-base font-light leading-relaxed mb-20 text-center">
-            Somos un socio estratégico, construimos relaciones a largo plazo con
-            nuestros clientes a través del desarrollo de sistemas integrales de
-            comunicación.
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-y-20 gap-x-12 w-full max-w-4xl items-center">
-            {partners.map((partner, index) => (
+        {/* FILAS DE LOGOS GIRANDO */}
+        <div className="relative left-1/2 -translate-x-1/2 w-screen max-w-[100vw] overflow-hidden space-y-10 py-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+          {/* Fila 1 */}
+          <div
+            ref={row1Ref}
+            className="flex w-max items-center will-change-transform"
+          >
+            {row1Partners.map((partner, index) => (
               <div
-                key={index}
-                className="flex flex-col items-center justify-center gap-4 group"
+                key={`r1-${partner.name}-${index}`}
+                className="mx-10 sm:mx-14 flex h-12 shrink-0 items-center justify-center"
               >
-                <div className="h-16 flex items-center justify-center">
-                  <img
-                    src={partner.logo}
-                    alt={partner.name}
-                    className={`max-h-16 w-auto object-contain opacity-60 group-hover:opacity-100 transition-all duration-300 ${partner.scale}`}
-                  />
-                </div>
-                <span className="text-sm font-bold tracking-wider text-[#e8b800] uppercase">
-                  {partner.years}
-                </span>
+                <img
+                  src={partner.logo}
+                  alt={partner.name}
+                  className={`max-h-11 w-auto object-contain opacity-55 hover:opacity-100 transition-opacity duration-300 ${partner.scale}`}
+                />
               </div>
             ))}
           </div>
+
+          {/* Fila 2 (sentido contrario) */}
+          <div
+            ref={row2Ref}
+            className="flex w-max items-center will-change-transform"
+          >
+            {row2Partners.map((partner, index) => (
+              <div
+                key={`r2-${partner.name}-${index}`}
+                className="mx-10 sm:mx-14 flex h-12 shrink-0 items-center justify-center"
+              >
+                <img
+                  src={partner.logo}
+                  alt={partner.name}
+                  className={`max-h-11 w-auto object-contain opacity-55 hover:opacity-100 transition-opacity duration-300 ${partner.scale}`}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* MENSAJE DE CIERRE Y LLAMADO A LA ACCIÓN */}
+        <div className="mt-28 flex flex-col items-center text-center">
+          <h3 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.05]">
+            Tu equipo de ensueño
+          </h3>
+          <p className="mt-3 text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-[#e8b800] leading-[1.05]">
+            Con 10 años de experiencia
+          </p>
+          <a
+            href="/contacto"
+            className="mt-8 inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-black transition-all duration-300 hover:scale-105 hover:bg-[#e8b800]"
+          >
+            Listo?
+          </a>
         </div>
       </div>
     </section>
